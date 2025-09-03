@@ -1,0 +1,83 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    height: 100vh;
+    
+    align-content: center;
+
+}
+.container {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  align-items: center;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+}
+.box {
+  background: rgb(29, 32, 109);
+  height: 200px;
+  aspect-ratio: 1/1;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+    background: conic-gradient(
+    from var(--deg) at center,
+    rgb(0, 255, 217),
+    rgb(0, 0, 0),
+    red,
+    rgb(0, 0, 0),
+    rgb(0, 255, 217) 
+  );
+  transition: .3s ease;
+}
+.container:hover .box:not(:hover){
+    filter: grayscale(80%);
+    opacity: 0.6;
+
+}
+.box:hover{
+    transform: scale(1.1);
+    filter: grayscale(0);
+    opacity: 1;
+}
+
+@property --deg {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.box::before,
+.box::after {
+  content: "";
+  position: absolute;
+  inset: 0; 
+  background: conic-gradient(
+    from var(--deg) at center,
+    rgb(0, 255, 217),
+    rgb(255, 13, 255),
+    red,
+    white,
+    rgb(0, 255, 217) 
+  );
+  border-radius: inherit;
+  z-index: -2;
+  animation: autoRotate 4s linear infinite;
+  
+}
+
+.box::after {
+  filter: blur(10px);
+
+}
+
+@keyframes autoRotate {
+  to {
+    --deg: 360deg;
+  }
+}
